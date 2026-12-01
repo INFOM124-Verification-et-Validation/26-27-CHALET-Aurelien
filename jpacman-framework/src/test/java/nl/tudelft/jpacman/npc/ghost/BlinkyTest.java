@@ -108,7 +108,7 @@ public class BlinkyTest {
             "#     B#",
             "#      #",
             "        ",
-            "#      #",
+            "#P     #",
             "########"
         );
 
@@ -127,7 +127,7 @@ public class BlinkyTest {
             "#      #",
             "#   B  #",
             "        ",
-            "#      #",
+            "#P     #",
             "########"
         );
 
@@ -149,7 +149,7 @@ public class BlinkyTest {
             "#      #",
             "#   B  #",
             "        ",
-            "#      #",
+            "#P     #",
             "########"
         );
 
@@ -170,7 +170,7 @@ public class BlinkyTest {
             "########",
             "#      #",
             "#   B  #",
-            "    G   ",
+            "    P   ",
             "#      #",
             "########"
         );
@@ -179,7 +179,6 @@ public class BlinkyTest {
 
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class,level.getBoard());
         blinky.setMovement(10);
-        Square target = blinky.getTarget(blinky.getSquare());
 
         assertThat(blinky.nextAiMove()).isEqualTo(Optional.of(Direction.NORTH));
 
@@ -191,7 +190,7 @@ public class BlinkyTest {
         List<String> map = Lists.newArrayList(
             "########",
             "#     B#",
-            "#     G#",
+            "#     P#",
             "        ",
             "#      #",
             "########"
@@ -201,7 +200,6 @@ public class BlinkyTest {
 
         Blinky blinky = Navigation.findUnitInBoard(Blinky.class,level.getBoard());
         blinky.setMovement(10);
-        Square target = blinky.getTarget(blinky.getSquare());
 
         assertThat(blinky.nextAiMove()).isEqualTo(Optional.empty());
 
