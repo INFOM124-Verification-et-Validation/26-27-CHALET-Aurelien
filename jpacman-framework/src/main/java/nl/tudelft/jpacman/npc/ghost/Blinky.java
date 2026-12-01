@@ -166,7 +166,7 @@ public class Blinky extends Ghost {
      * Va parcourir tout les squares du plateau pour obtenir les coordonées
      * @param ourSquare Le square où se trouve le ghost (ou square de départ)
      * @return Toutes les coordonnées du plateau
-     */
+
     public Map<Square, int[]> getCoordMap(Square ourSquare) {
         Map<Square, int[]> coords = new HashMap<>();
         if (ourSquare == null) {
@@ -203,7 +203,7 @@ public class Blinky extends Ghost {
 
         return coords;
     }
-
+     */
     public void setMovement(int value){
         this.decision_cycle = value;
     }

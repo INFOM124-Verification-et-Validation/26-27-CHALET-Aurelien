@@ -102,31 +102,12 @@ public class BlinkyTest {
     }
 
     @Test
-    public void testGetCoordMap(){
-        List<String> map = Lists.newArrayList(
-            "########",
-            "#     B#",
-            "#      #",
-            "        ",
-            "#P     #",
-            "########"
-        );
-
-        Level level = ghostMapParser.parseMap(map);
-
-        Blinky blinky = Navigation.findUnitInBoard(Blinky.class,level.getBoard());
-        Map<Square, int[]> coord = blinky.getCoordMap(blinky.getSquare());
-        assertThat(coord.size()).isEqualTo(8*6);
-
-        Assertions.assertNotNull(blinky);
-    }
-    @Test
     public void testGetTarget(){
         List<String> map = Lists.newArrayList(
             "########",
             "#      #",
             "#   B  #",
-            "        ",
+            "#      #",
             "#P     #",
             "########"
         );
@@ -138,6 +119,7 @@ public class BlinkyTest {
         Square targetPredict = level.getBoard().squareAt(6,1);
         Square target = blinky.getTarget(blinky.getSquare());
 
+        //System.out.println(target.getSquare());
         assertThat(target).isEqualTo(targetPredict);
 
     }
@@ -147,8 +129,8 @@ public class BlinkyTest {
         List<String> map = Lists.newArrayList(
             "########",
             "#      #",
-            "#   B  #",
-            "        ",
+            "#      #",
+            "# B    #",
             "#P     #",
             "########"
         );
@@ -191,7 +173,7 @@ public class BlinkyTest {
             "########",
             "#     B#",
             "#     P#",
-            "        ",
+            "#      #",
             "#      #",
             "########"
         );
